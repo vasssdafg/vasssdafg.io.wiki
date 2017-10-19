@@ -1,0 +1,39 @@
+vpn种类有这么多，有PPTP协议，有L2TP协议， 有OpenVPN 如何进行选择？
+首先先看下对比：
+http://cn.giganews.com/vyprvpn/compare-vpn-protocols.html
+
+看了上面的对比之后，选择了OpenVPN做为首选的vpn协议，还有一个最主要的原因是安装方法比较简单。
+
+centos安装服务端
+
+我们的服务器是centos 7.2版本的
+服务器并且拥有固定的内网ip, 和一个外网ip
+然后在网上找了一大坨安装文档，第一感觉是太复杂，后面发现在github上有一键安装的脚本：https://github.com/Nyr/openvpn-install
+果断clone之，然后把shell放到服务器上进行执行，（1）输入ip地址：由于服务器上只能获得到内网ip，所以这里填写内网ip，（2）输入端口，有默认端口：1194，最好不要进行修改，怕后面出问题，（3）如果有外网ip，并且和内网ip不一致，程序会提示要你输入外网ip，输入回车就可以了，否则没有这一步。
+安装完成以后会生成一个.ovpn结尾的文件，这个文件是给客户端使用的。
+看一下1194端口是否被启动，如果启动了就证明openvpn的服务端顺利启动了，接下来就是安装客户端了。
+安装客户端
+
+下载openvpn的客户端，网上有很多参考文档，推荐一个看上去比较靠谱的地址: http://www.vpngate.net/cn/howto_openvpn.aspx, 里面有各个操作系统openvpn的客户端安装方法。
+下载刚才服务端生成的.ovpn结尾的文件，并且导入到openvpn的客户端
+启动openvpn的客户端进行连接
+顺利的话就应该可以通过内网ip进行访问服务器了。
+过程中遇到的坑
+
+连上vpn后连不上internet
+
+使用client去连接server端发现能够连上vpn，但是连不上internet
+使用traceroute查看ip的跳转，发现连接外网都走到了10.8的vpn的网段，发现不符合逻辑，应该直接走本地的ip直接跳转。
+于是在本机上，使用命令netstat -nr查看client的路由，发现多了一个奇怪的路由信息:
+0/1                10.8.0.1           UGSc            5        0   utun0
+上面的路由表说明所有的流量将会全部都走10.8.0.1，符合了上面的推测。
+于是删掉这条路由信息，就可以连上了，所以分析是openvpn推送的路由有问题。
+为什么会出现这个奇怪的路由呢？于是查看openvpn服务器的配置文件，发现了一条配置
+push "redirect-gateway def1 bypass-dhcp"
+查了相关的文档，感觉和现象比较相符，所以删了这一条配置，然后重启openvpn，然后客户端重连vpn，发现奇怪的路由信息没有了，可以正常上网了。
+连上了vpn后访问不了网页
+
+查看/etc/resolv.conf 查看dns服务器
+发现使用的dns服务器是阿里云的dns
+然后由于在家里使用，随即禁止openvpn客户端使用推送过来的dns
+然后就可以访问网页了
