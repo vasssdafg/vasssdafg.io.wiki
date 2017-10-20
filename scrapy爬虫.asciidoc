@@ -1,0 +1,42 @@
+python2.7
+
+scrapy安装
+yum install gcc libffi-devel openssl-devel libxml2 libxslt-devel libxml2-devel python-devel -y
+
+easy-install安装
+yum install python-setuptools
+
+pip安装
+easy_install pip
+
+lxml安装
+easy_install lxml
+
+scrapy安装
+pip install scrapy
+
+http://blog.csdn.net/u012375924/article/details/51244485
+
+
+
+
+二、基本使用
+
+1、创建项目
+
+运行命令:
+
+scrapy startproject p1（your_project_name）
+
+
+2.编写爬虫
+
+必须定义name，即爬虫名，如果没有name，会报错
+
+3、运行
+
+进入p1目录，运行命令
+
+scrapy crawl xiaohau --nolog
+
+http://python.jobbole.com/86405/
