@@ -37,3 +37,8 @@ push "redirect-gateway def1 bypass-dhcp"
 发现使用的dns服务器是阿里云的dns
 然后由于在家里使用，随即禁止openvpn客户端使用推送过来的dns
 然后就可以访问网页了
+
+
+
+
+http://www.jianshu.com/p/d853fd76c8e2
