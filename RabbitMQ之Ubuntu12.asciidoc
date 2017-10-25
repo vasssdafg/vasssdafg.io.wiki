@@ -1,0 +1,60 @@
+apt-get update
+直接sudo apt-get install rabbitmq-server
+报错
+ rabbitmq-server : Depends: init-system-helpers (>= 1.13~) but it is not installable
+                   Depends: erlang-nox (>= 1:16.b.3) but it is not going to be installed or
+                            esl-erlang (>= 1:16.b.3) but it is not installable
+                   Depends: socat but it is not going to be installed
+
+然后
+apt-get -f install
+
+下载依赖包
+wget http://erlang.org/download/otp_src_18.0.tar.gz
+tar -zxf otp_src_18.0.tar.gz
+export ERL_TOP=pwd
+./configure
+make
+make install
+其实没啥用都是报同样的错误
+
+
+继续找方法
+编辑文件 /etc/apt/sources.list 加入阿里云的数据源
+deb http://mirrors.aliyun.com/ubuntu/ trusty main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ trusty-security main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ trusty-updates main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ trusty-proposed main restricted universe multiverse
+deb http://mirrors.aliyun.com/ubuntu/ trusty-backports main restricted universe multiverse
+deb-src http://mirrors.aliyun.com/ubuntu/ trusty main restricted universe multiverse
+deb-src http://mirrors.aliyun.com/ubuntu/ trusty-security main restricted universe multiverse
+deb-src http://mirrors.aliyun.com/ubuntu/ trusty-updates main restricted universe multiverse
+deb-src http://mirrors.aliyun.com/ubuntu/ trusty-proposed main restricted universe multiverse
+deb-src http://mirrors.aliyun.com/ubuntu/ trusty-backports main restricted universe multiverse
+
+然后执行
+apt-get update
+
+完毕后试着执行apt-get install esl-erlang
+不过还是没成功
+
+试着直接apt-get install rabbitmq-server
+一切顺利不在BB
+* Starting message broker rabbitmq-server                                                                                [ OK ] 
+Processing triggers for libc-bin ...
+ldconfig deferred processing now taking place
+
+
+安装web端
+rabbitmq-plugins enable rabbitmq_management
+
+
+访问浏览器
+http://43.241.238.107:15672/
+顺利看到首页
+
+
+http://blog.csdn.net/sinat_33363493/article/details/51284358
+
+
+
