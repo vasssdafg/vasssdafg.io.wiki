@@ -19,3 +19,7 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub root@分机ip
 ansible all -m ping
 
 
+
+https://ansible-book.gitbooks.io/ansible-first-book/content/begin/an_zhuang_ansile.html
+
+http://www.jianshu.com/p/07f51970fdde
