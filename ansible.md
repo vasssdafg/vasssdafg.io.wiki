@@ -1,6 +1,8 @@
 
 git clone git://github.com/ansible/ansible.git --recursive
+
 cd ./ansible
+
 vim /etc/profile
 export ANSIBLE_HOME="/root/ansible"
 export MANPATH="/root/ansible/docs/man:"
