@@ -1,0 +1,21 @@
+ufw disable
+开启防火墙
+ufw enable
+
+
+curl http://127.0.0.1:9090
+
+
+
+netstat -a 
+
+lsof -i :9090
+
+sudo ufw status
+
+
+ ps -ef |grep java
+
+kill -9 pkid
+
+rm /var/run/tomcat.lock
