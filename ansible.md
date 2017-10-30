@@ -23,3 +23,11 @@ ansible all -m ping
 https://ansible-book.gitbooks.io/ansible-first-book/content/begin/an_zhuang_ansile.html
 
 http://www.jianshu.com/p/07f51970fdde
+
+参考文档：
+ansible
+http://ansible-tran.readthedocs.io/en/latest/
+https://www.the5fire.com/ansible-guide-cn.html
+https://ansible-book.gitbooks.io/ansible-first-book/content/architecture/ansible_towerde_jia_gou.html
+Ansible入门
+http://getansible.com/
