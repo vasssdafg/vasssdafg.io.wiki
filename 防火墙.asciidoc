@@ -29,3 +29,6 @@ tail  catalina.out
 /alidata/server/tomcat-7.0.54/logs/catalina.out
 
 rm /var/run/tomcat.lock
+
+
+telnet localhost 9090
