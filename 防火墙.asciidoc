@@ -19,3 +19,13 @@ sudo ufw status
 kill -9 pkid
 
 rm /var/run/tomcat.lock
+
+
+
+tail catalina.2017-10-30.log 
+
+tail  catalina.out 
+
+/alidata/server/tomcat-7.0.54/logs/catalina.out
+
+rm /var/run/tomcat.lock
