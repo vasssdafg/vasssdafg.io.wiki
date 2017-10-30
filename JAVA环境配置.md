@@ -1,3 +1,7 @@
+yum -y install java-1.7.0-openjdk.x86_64
+yum -y install java-1.7.0-openjdk-devel.x86_64
+
+
 vi /etc/environment
 #写入JAVA_HOME、CLASSPATH
 JAVA_HOME=/usr/lib/jvm/open-jdk
