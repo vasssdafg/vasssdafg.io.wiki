@@ -6,3 +6,16 @@ sudo apt-get install python-django -y
 npm:
 
 sudo apt intall npm
+
+
+使用Django
+
+django-admin startproject my_floder
+
+建立app
+
+python manage.py startapp app
+
+运行程序
+
+python manage.py runserver localhost:9000
